@@ -1,0 +1,16 @@
+case,feature,shap_value,calibrated_probability,actual_subscription
+selected_true_positive,pdays,-0.6177114556344693,0.17909375872583475,1
+selected_true_positive,poutcome_success,0.32224242320052304,0.17909375872583475,1
+selected_true_positive,previously_contacted_no,0.20152727866033474,0.17909375872583475,1
+selected_true_positive,poutcome_unknown,0.20152727866033474,0.17909375872583475,1
+selected_true_positive,marital_married,0.18701068976102095,0.17909375872583475,1
+selected_false_positive,pdays,-0.7210215064162577,0.17961034583163904,0
+selected_false_positive,poutcome_success,0.32224242320052304,0.17961034583163904,0
+selected_false_positive,previously_contacted_no,0.20152727866033474,0.17961034583163904,0
+selected_false_positive,poutcome_unknown,0.20152727866033474,0.17961034583163904,0
+selected_false_positive,marital_divorced,0.19927711964254818,0.17961034583163904,0
+missed_subscriber,pdays,-0.745815918603887,0.14677231089872497,1
+missed_subscriber,poutcome_success,0.32224242320052304,0.14677231089872497,1
+missed_subscriber,previously_contacted_no,0.20152727866033474,0.14677231089872497,1
+missed_subscriber,poutcome_unknown,0.20152727866033474,0.14677231089872497,1
+missed_subscriber,marital_divorced,0.19927711964254818,0.14677231089872497,1

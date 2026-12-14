@@ -1,0 +1,197 @@
+{
+  "data": {
+    "rows": 45211,
+    "predictors_original": 16,
+    "core_leakage_field": [
+      "duration"
+    ],
+    "primary_pre_queue_exclusions": [
+      "duration",
+      "campaign",
+      "contact",
+      "day",
+      "month"
+    ],
+    "train_rows": 27126,
+    "validation_rows": 9042,
+    "test_rows": 9043,
+    "train_prevalence": 0.05039445550394456,
+    "validation_prevalence": 0.11789427117894272,
+    "test_prevalence": 0.31582439455932765
+  },
+  "winner": {
+    "feature_policy": "All audited pre-queue features",
+    "family": "Logistic regression",
+    "parameters": {
+      "C": 0.1
+    },
+    "mean_cv_ap": 0.07150141835624835,
+    "mean_cv_roc_auc": 0.5596267093452033
+  },
+  "test": {
+    "rows": 9043,
+    "prevalence": 0.31582439455932765,
+    "baseline_accuracy": 0.6841756054406724,
+    "baseline_ap": 0.31582439455932765,
+    "model_accuracy_at_0_5": 0.6841756054406724,
+    "model_ap": 0.4640167654443984,
+    "model_roc_auc": 0.6458426428596329,
+    "model_brier": 0.24077558694996098,
+    "first_ap": 0.4536626701619097
+  },
+  "decision": {
+    "call_capacity": 0.2,
+    "records_selected": 1809,
+    "selected_subscriptions": 909,
+    "random_expected_subscriptions": 571.3263297578237,
+    "precision_at_budget": 0.5024875621890548,
+    "recall_at_budget": 0.3182773109243697,
+    "lift_at_budget": 1.591034672575498,
+    "scenario_value_model_eur": 87282.0,
+    "scenario_value_random_eur": 53514.63297578237,
+    "scenario_value_difference_eur": 33767.36702421763,
+    "mean_score_selected": 0.22019530907049611,
+    "missed_subscriptions": 1947
+  },
+  "assumptions": {
+    "contact_cost_eur": 2.0,
+    "subscription_contribution_eur": 100.0,
+    "causal_claim": false
+  },
+  "sensitivity": [
+    {
+      "policy": "Original",
+      "AP": 0.4640167654443984,
+      "subscribers": 909,
+      "precision": 0.5024875621890548,
+      "coverage_60_plus": 0.12184873949579832,
+      "coverage_under_30": 0.610726643598616,
+      "example_rank": 1588
+    },
+    {
+      "policy": "Without age",
+      "AP": 0.4746561889827309,
+      "subscribers": 945,
+      "precision": 0.5223880597014925,
+      "coverage_60_plus": 0.34663865546218486,
+      "coverage_under_30": 0.4359861591695502,
+      "example_rank": 871
+    },
+    {
+      "policy": "Without poutcome",
+      "AP": 0.37960352880011916,
+      "subscribers": 754,
+      "precision": 0.4168048645660586,
+      "coverage_60_plus": 0.06092436974789916,
+      "coverage_under_30": 0.671280276816609,
+      "example_rank": 4195
+    }
+  ],
+  "shap_cases": [
+    {
+      "case": "selected_true_positive",
+      "feature": "pdays",
+      "shap_value": -0.6177114556344693,
+      "calibrated_probability": 0.17909375872583475,
+      "actual_subscription": 1
+    },
+    {
+      "case": "selected_true_positive",
+      "feature": "poutcome_success",
+      "shap_value": 0.32224242320052304,
+      "calibrated_probability": 0.17909375872583475,
+      "actual_subscription": 1
+    },
+    {
+      "case": "selected_true_positive",
+      "feature": "previously_contacted_no",
+      "shap_value": 0.20152727866033474,
+      "calibrated_probability": 0.17909375872583475,
+      "actual_subscription": 1
+    },
+    {
+      "case": "selected_true_positive",
+      "feature": "poutcome_unknown",
+      "shap_value": 0.20152727866033474,
+      "calibrated_probability": 0.17909375872583475,
+      "actual_subscription": 1
+    },
+    {
+      "case": "selected_true_positive",
+      "feature": "marital_married",
+      "shap_value": 0.18701068976102095,
+      "calibrated_probability": 0.17909375872583475,
+      "actual_subscription": 1
+    },
+    {
+      "case": "selected_false_positive",
+      "feature": "pdays",
+      "shap_value": -0.7210215064162577,
+      "calibrated_probability": 0.17961034583163904,
+      "actual_subscription": 0
+    },
+    {
+      "case": "selected_false_positive",
+      "feature": "poutcome_success",
+      "shap_value": 0.32224242320052304,
+      "calibrated_probability": 0.17961034583163904,
+      "actual_subscription": 0
+    },
+    {
+      "case": "selected_false_positive",
+      "feature": "previously_contacted_no",
+      "shap_value": 0.20152727866033474,
+      "calibrated_probability": 0.17961034583163904,
+      "actual_subscription": 0
+    },
+    {
+      "case": "selected_false_positive",
+      "feature": "poutcome_unknown",
+      "shap_value": 0.20152727866033474,
+      "calibrated_probability": 0.17961034583163904,
+      "actual_subscription": 0
+    },
+    {
+      "case": "selected_false_positive",
+      "feature": "marital_divorced",
+      "shap_value": 0.19927711964254818,
+      "calibrated_probability": 0.17961034583163904,
+      "actual_subscription": 0
+    },
+    {
+      "case": "missed_subscriber",
+      "feature": "pdays",
+      "shap_value": -0.745815918603887,
+      "calibrated_probability": 0.14677231089872497,
+      "actual_subscription": 1
+    },
+    {
+      "case": "missed_subscriber",
+      "feature": "poutcome_success",
+      "shap_value": 0.32224242320052304,
+      "calibrated_probability": 0.14677231089872497,
+      "actual_subscription": 1
+    },
+    {
+      "case": "missed_subscriber",
+      "feature": "previously_contacted_no",
+      "shap_value": 0.20152727866033474,
+      "calibrated_probability": 0.14677231089872497,
+      "actual_subscription": 1
+    },
+    {
+      "case": "missed_subscriber",
+      "feature": "poutcome_unknown",
+      "shap_value": 0.20152727866033474,
+      "calibrated_probability": 0.14677231089872497,
+      "actual_subscription": 1
+    },
+    {
+      "case": "missed_subscriber",
+      "feature": "marital_divorced",
+      "shap_value": 0.19927711964254818,
+      "calibrated_probability": 0.14677231089872497,
+      "actual_subscription": 1
+    }
+  ]
+}

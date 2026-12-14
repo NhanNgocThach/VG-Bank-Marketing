@@ -1,0 +1,10 @@
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+seaborn>=0.13.2
+scikit-learn>=1.6,<2
+shap>=0.46,<1
+threadpoolctl>=3.2
+ipykernel>=6
+jupyterlab>=4
+

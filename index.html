@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Who should the bank call first? · ISOM 835</title>
+<style>
+  :root { --primary: #006b5d; --accent: #2ee6c5; --bg: #f6f8fa; --card: #ffffff; --text: #1f2937; --muted: #5b6573; --border: #e5e9ef; --radius: 12px; }
+  [data-theme="dark"] { --primary: #68e3bd; --accent: #2ee6c5; --bg: #0b0f17; --card: #131926; --text: #e6edf3; --muted: #9aa6b5; --border: #22304a; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+  nav { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--border); }
+  .nav { max-width: 1000px; margin: 0 auto; padding: 0.8rem 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .brand { font-weight: 700; color: var(--primary); }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; list-style: none; }
+  .links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; } .links a:hover { color: var(--primary); }
+  .toggle { background: none; border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; font-size: 0.85rem; }
+  header { background: linear-gradient(135deg, #104f49, #082f32); color: #fff; padding: 4.5rem 1.25rem 4rem; text-align: center; }
+  header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 0.6rem; }
+  header .sub { opacity: 0.9; max-width: 720px; margin: 0 auto 1.4rem; }
+  .kicker { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.8rem; }
+  .btn { display: inline-block; padding: 0.7rem 1.3rem; border-radius: 999px; text-decoration: none; font-weight: 600; margin: 0.25rem; }
+  .btn.p { background: var(--accent); color: #062a24; } .btn.s { border: 1px solid rgba(255,255,255,0.6); color: #fff; }
+  main { max-width: 1000px; margin: -2rem auto 3rem; padding: 0 1.25rem; }
+  section.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.8rem; margin-bottom: 1.4rem; }
+  section.card h2 { color: var(--primary); font-size: 1.3rem; margin-bottom: 0.6rem; }
+  section.card .beat { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+  p, li { color: var(--text); } ul { padding-left: 1.3rem; margin: 0.6rem 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+  .fact { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem; }
+  .fact b { display: block; font-size: 1.4rem; color: var(--primary); }
+  .fact span { font-size: 0.8rem; color: var(--muted); }
+  figure { margin: 1.2rem 0; } figure img { width: 100%; border-radius: 10px; border: 1px solid var(--border); }
+  figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border); } th { color: var(--muted); font-weight: 600; }
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 2rem 1.25rem; }
+  @media print { nav, .toggle, .btn { display: none; } header { background: none; color: var(--text); padding: 1rem 0; } section.card { border: none; page-break-inside: avoid; } }
+header .sub{color:white;font-size:1.08rem} .facts{margin:0} a{color:var(--primary)} p+p, h3{margin-top:1em} h3{margin-bottom:.3em} section{scroll-margin-top:6rem} figure img{display:block} header h1,h2{font-family:Cambria,Georgia,serif} section.card h2{font-size:1.75rem;line-height:1.23} 
+.brand{line-height:1.25} @media(max-width:840px){.brand{font-size:clamp(.76rem,3.65vw,1rem);flex:1}.toggle{flex-shrink:0}.nav{gap:.45rem}.links{order:3;width:100%;justify-content:space-between;margin:0;padding:0}section{scroll-margin-top:8rem}}
+@media(max-width:670px){.nav{gap:.45rem}.links{order:3;width:100%;justify-content:space-between;gap:.1rem;padding:0;margin:0}.links a{font-size:.8rem} section.card{padding:1rem} .facts{grid-template-columns:repeat(2,1fr)} .fact{padding:.65rem} th,td{padding:.4rem .25rem;font-size:.82rem} header{padding-top:2rem} section{scroll-margin-top:8rem} }
+@media print{header .sub{color:inherit} main{margin-top:0}}
+</style>
+</head>
+<body>
+<nav><div class="nav">
+  <div class="brand">Team VG: Ngoc Thach and Minh Long</div>
+  <ul class="links">
+    <li><a href="#question">Question</a></li><li><a href="#data">Data</a></li><li><a href="#model">Model</a></li>
+    <li><a href="#decision">Decision</a></li><li><a href="#trust">Trust</a></li>
+  </ul>
+  <button class="toggle" id="toggle" aria-label="Toggle dark mode">Dark</button>
+</div></nav>
+
+<header>
+  <div class="kicker">Bank marketing · Fall 2026</div>
+  <h1>Who should the bank call first?</h1>
+  <p class="sub">With room to call one customer in five, the bank could prioritize likely subscribers. Our historical shortlist included about 338 more subscribers than a random list of the same size.</p>
+  <a class="btn p" href="VG_memo.pdf">Read the decision memo</a>
+  <a class="btn s" id="run" href="VG_notebook.ipynb" download>Download notebook</a>
+  <a class="btn s" id="repo" href="README.md">Project files</a>
+</header>
+<main>
+ <section class="card" aria-label="Summary">
+  <div class="facts">
+    <div class="fact"><b>1,809</b><span>Available call slots</span></div>
+    <div class="fact"><b>909</b><span>Subscribers on the ranked list</span></div>
+    <div class="fact"><b>571</b><span>Expected at random</span></div>
+    <div class="fact"><b>€33,767</b><span>Illustrative net value gap</span></div>
+  </div>
+ </section>
+ <section class="card" id="question">
+  <div class="beat">01 · The question</div>
+  <h2>Which customers deserve a closer look?</h2>
+  <p>The marketing manager must choose whom to call before a term deposit campaign. For each contact record, we estimate the likelihood of a subscription by campaign end. We assume staff can reach 20% of the list. The bank’s current selection rules are unavailable, so we compare the ranking with random selection.</p>
+  <figure><img src="visualizations/01_call_list.png" alt="For 1,809 call slots the ranked list contains 909 subscribers, compared with about 571 expected at random."><figcaption>Both lists use the same call budget. The difference reflects who appeared on the historical lists. A live pilot would measure the effect of changing the policy.</figcaption></figure>
+ </section>
+ <section class="card" id="data">
+  <div class="beat">02 · Data</div>
+  <h2>Use only information available before dialing</h2>
+  <p>The <a href="https://archive.ics.uci.edu/dataset/222/bank+marketing">UCI Bank Marketing dataset</a> contains 45,211 ordered contact records from a Portuguese bank, spanning May 2008 through November 2010. Without a customer identifier, we cannot rule out repeat customers.</p>
+  <p>We kept prior campaign outcomes, account details and a flag for customers with no earlier contact. We excluded call duration because it becomes known after the call. We also excluded the current campaign’s channel, day, month and contact count because their timing was unclear.</p>
+  <table><thead><tr><th>Period</th><th>Records</th><th>Subscription rate</th></tr></thead>
+  <tbody><tr><td>First 60% · Training</td><td>27,126</td><td>5.0%</td></tr><tr><td>Next 20% · Calibration</td><td>9,042</td><td>11.8%</td></tr><tr><td>Last 20% · Test</td><td>9,043</td><td>31.6%</td></tr></tbody></table>
+ </section>
+ <section class="card" id="model">
+  <div class="beat">03 · Model and evaluation</div>
+  <h2>How well did the ranking hold up?</h2>
+  <p>We split the data by time before fitting any transformations. For each of three earlier time windows, we learned how to fill missing values, scale numbers and encode categories using only the training rows. Logistic regression narrowly beat gradient boosting on average. We chose it before testing and adjusted the probabilities using the middle period.</p>
+  <table><thead><tr><th>Ranking</th><th>Test average precision</th></tr></thead><tbody>
+  <tr><td>Same score for everyone</td><td>0.316</td></tr>
+  <tr><td>First logistic regression</td><td>0.454</td></tr>
+  <tr><td><strong>Tuned logistic regression</strong></td><td><strong>0.464</strong></td></tr>
+  </tbody></table>
+  <p>Higher average precision means subscribers tend to rank nearer the top. The same model underestimated demand, which could leave too few staff available to open accounts.</p>
+  <figure><img loading="lazy" src="visualizations/02_forecast.png" alt="The model predicted 22.0 percent among the selected records while 50.2 percent subscribed."><figcaption>Use the ranking to prioritize calls. Refresh the estimates with recent results before planning staffing.</figcaption></figure>
+ </section>
+ <section class="card" id="decision">
+  <div class="beat">04 · Business decision</div>
+  <h2>Test the call list at a fixed budget</h2>
+  <p>Take the highest scores until the 1,809 slots are full. Half of those records showed a subscription, compared with about one third of the entire test group. The list captured 909 of 2,856 actual subscriptions.</p>
+  <table><thead><tr><th>List</th><th>Call costs</th><th>Net value</th></tr></thead>
+  <tbody><tr><td>Random, expected</td><td>€3,618</td><td>€53,515</td></tr><tr><td>Ranked</td><td>€3,618</td><td>€87,282</td></tr></tbody></table>
+  <p>Assuming €2 per call and €100 contribution per subscription, the estimated difference is <strong>€33,767</strong>. The bank could realize a smaller benefit if some customers would have signed up anyway. Costs and contributions are assumptions.</p>
+  <h3>What the manager should approve</h3>
+  <p>Assign customers at random to three groups. Apply current practice, the original ranking or the ranking without age. Call one in five in each group with the same offer. Include all subscriptions, even from customers who received no call, when comparing net contribution per eligible customer.</p>
+ </section>
+ <section class="card" id="trust">
+  <div class="beat">05 · Trust and limits</div>
+  <h2>Who would the team miss?</h2>
+  <p>Of 476 subscribers aged 60 and over, only 58 made the original list. Removing age improved coverage for that group and reduced it for those under 30. We tested this after seeing the results. A new campaign should confirm whether the gain holds.</p>
+  <figure><img loading="lazy" src="visualizations/03_age_coverage.png" alt="Omitting age raises coverage for subscribers 60 and older from 12.2 to 34.7 percent but reduces coverage for subscribers under 30 from 61.1 to 43.6 percent."><figcaption>Coverage measures the share of each age group’s subscribers who made the list. Occupation can still reflect age.</figcaption></figure>
+  <h3>Why one customer made the list</h3>
+  <p>In <a href="visualizations/06_shap_selected_true_positive.png">one SHAP explanation</a>, a previous success raised the score while a 300-day gap since contact lowered it. After retraining without the earlier outcome, the record fell from rank 1,588 to 4,195, outside the 1,809 slots.</p>
+  <figure><img loading="lazy" src="visualizations/04_feature_checks.png" alt="The original list included 909 subscribers. Removing prior outcome gave 754, while removing age gave 945."><figcaption>Each check removed a single field. We kept the same time split, settings and call capacity.</figcaption></figure>
+  <h3>Conditions for expansion</h3>
+  <p>The bank marketing manager should verify contact permissions and data timing before launch. Review realized value, prediction accuracy and coverage by age after each campaign. Pause if any group falls below the agreed coverage target. Expand only if net value per eligible customer rises and all groups meet their targets. Use the model only for marketing outreach.</p>
+ </section>
+ <section class="card" id="ack">
+  <h2>Sources and tools</h2>
+  <p>Moro, Rita and Cortez (2014). <a href="https://doi.org/10.24432/C5K306">Bank Marketing</a>, UCI Machine Learning Repository, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We prepared the features, analysis and charts using Python, pandas, NumPy, scikit-learn, SHAP, Matplotlib and seaborn.</p>
+  <p>OpenAI Codex assisted with coding, debugging, checks, illustrations and writing. The executed notebook documents the time split, leakage exclusions, baseline, ranking metric and capacity comparison.</p>
+ </section>
+</main>
+<footer>Team VG: Ngoc Thach and Minh Long · Suffolk University · <a href="https://isom-835.vercel.app/project/template.html">ISOM 835 course template</a></footer>
+<script>
+if (location.protocol === 'https:') {
+ const run = document.getElementById('run'), repo = document.getElementById('repo');
+ run.removeAttribute('download');
+ run.href='https://colab.research.google.com/github/NhanNgocThach/VG-Bank-Marketing/blob/main/VG_notebook.ipynb';
+ run.textContent='Open in Colab';
+ repo.href='https://github.com/NhanNgocThach/VG-Bank-Marketing';
+ repo.textContent='GitHub repository';
+}
+const toggle=document.getElementById('toggle'),root=document.documentElement;
+function theme(value){
+ root.dataset.theme=value;
+ toggle.textContent=value==='dark'?'Light':'Dark';
+ try{localStorage.setItem('vg-theme',value)}catch{}
+}
+try{theme(localStorage.getItem('vg-theme')==='dark'?'dark':'light')}catch{theme('light')}
+toggle.addEventListener('click',()=>theme(root.dataset.theme==='light'?'dark':'light'));
+</script>
+</body>
+</html>

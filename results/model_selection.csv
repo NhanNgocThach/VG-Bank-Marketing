@@ -1,0 +1,9 @@
+feature_policy,family,parameters,mean_cv_ap,sd_cv_ap,mean_cv_roc_auc
+All audited pre-queue features,Logistic regression,{'C': 0.1},0.07150141835624835,0.0070952627755480205,0.5596267093452033
+All audited pre-queue features,Logistic regression,{'C': 1.0},0.06868877757896578,0.007959925367838303,0.5493297744311009
+All audited pre-queue features,Histogram gradient boosting,"{'max_leaf_nodes': 15, 'learning_rate': 0.08}",0.06832439372712812,0.008187231346552167,0.5494790985248555
+All audited pre-queue features,Histogram gradient boosting,"{'max_leaf_nodes': 31, 'learning_rate': 0.08}",0.06574270269867677,0.00791939955925703,0.5387591029970186
+Reduced sensitive/proxy features,Logistic regression,{'C': 1.0},0.05909771791539927,0.007630626729602304,0.5189731947506472
+Reduced sensitive/proxy features,Histogram gradient boosting,"{'max_leaf_nodes': 15, 'learning_rate': 0.08}",0.0584511814970133,0.009454201294593432,0.5023049846559012
+Reduced sensitive/proxy features,Histogram gradient boosting,"{'max_leaf_nodes': 31, 'learning_rate': 0.08}",0.058042311346825005,0.00944952637093545,0.49890971569546116
+Reduced sensitive/proxy features,Logistic regression,{'C': 0.1},0.055506922018019954,0.00710235416563205,0.4992644841331843
